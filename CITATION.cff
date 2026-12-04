@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this dataset, please cite it as below."
 type: dataset
 title: "Midterm Messaging 2026: corpus and labels"
-version: "1.1.0"
+version: "1.1.1"
 date-released: "2026-12-03"
 authors:
   - family-names: Barbeau

@@ -92,18 +92,18 @@ Both tools write `text_matches` = 1 when the fetched text is exactly what was la
 
 - `candidates.csv`: `kalshi_prob_election_day` is the last daily snapshot of the candidate's Kalshi market on November 3 (UTC), as a probability (bid/ask midpoint when the spread was tight, else the last trade). `incumbent` is from Wikipedia.
 - `races.csv`: `sabato_rating` and `sabato_score_d` (positive favors the Democrat) as published in Wikipedia's tables of race ratings on Election Day, with `sabato_as_of`; `pres_2024_margin_d` is Harris's margin over Trump in points, by district on the 2026 lines (from The Downballot) or by state.
-- `races.csv`, who won (since v1.1.0): `winner_party`, `winner` and `winner_candidate_id` (joins to `candidates.csv`) come from the settlement of the race's Kalshi markets, the outcome source the tracker pre-registered, on `result_called_on`. Kalshi settled most races on November 4, after the media calls; the last, Alaska's House race, on November 19. `result_checked` is 1 when Wikipedia's national results table names the same winning party (126 races) and 0 when that table doesn't list the race (21 House seats); no race disagreed. `h3_dem_won` is the outcome the tracker's pre-registered outcome test (H3) read on November 17 (1 if the Democrat won): blank for Alaska's Senate and House races, uncalled then, and for the races without exactly one tracked Democrat and one tracked Republican.
+- `races.csv`, who won (since v1.1.0): `winner_party`, `winner` and `winner_candidate_id` (joins to `candidates.csv`) come from the settlement of the race's Kalshi markets, the outcome source the tracker pre-registered, on `result_called_on`. Kalshi settled most races on November 4, after the media calls; the last, Alaska's House race, on November 19. `result_checked` is 1 when the Result column of Wikipedia's national race-rating tables (one each for the Senate, governors and the House) names the same winning party (126 races), and 0 when it can't be checked there: 21 House seats the House table doesn't list. No race disagreed. `h3_dem_won` is the outcome the tracker's pre-registered outcome test (H3, described at https://barbeau.dev/midterms-2026?view=tests) read on November 17 (1 if the Democrat won): blank for Alaska's Senate and House races, uncalled then, and for the races without exactly one tracked Democrat and one tracked Republican.
 
 ## Terms
 
 - Labels, the codebook, the candidate and race tables and this documentation: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Please cite as below.
 - `tools/` and `validation/score.py`: MIT license.
 - **Campaign text belongs to the campaigns.** It is shared for research and reporting; it is not licensed by this project. X content is subject to X's Developer Agreement and Policy when you fetch it.
-- Race ratings: Sabato's Crystal Ball, through Wikipedia (CC BY-SA 4.0). 2024 presidential results by district: The Downballot. Market prices and race results: Kalshi; results checked against Wikipedia's results tables.
+- Race ratings: Sabato's Crystal Ball, through Wikipedia (CC BY-SA 4.0). 2024 presidential results by district: The Downballot. Market prices and race results: Kalshi; results checked against the Result column of Wikipedia's race-rating tables (CC BY-SA 4.0).
 
 ## Citation
 
-> Barbeau, Oliver. 2026. *Midterm Messaging 2026: corpus and labels*, version 1.1.0. Zenodo. https://doi.org/10.5281/zenodo.24150903
+> Barbeau, Oliver. 2026. *Midterm Messaging 2026: corpus and labels*, version 1.1.1. Zenodo. https://doi.org/10.5281/zenodo.24150903
 
 That DOI always resolves to the latest version; Zenodo lists each version's own DOI. The files are also at https://github.com/OliverBarbeau/midterm-messaging-2026-data.
 
@@ -111,6 +111,7 @@ The tracker built on this data is at https://barbeau.dev/midterms-2026. Correcti
 
 ## Changes
 
+- **v1.1.1 (2026-12-03):** documentation only: what `result_checked` = 0 means, which Wikipedia tables the results are checked against, and where the outcome test is described. The data files are unchanged.
 - **v1.1.0 (2026-12-03):** who won each race: `races.csv` gains `winner_party`, `winner`, `winner_candidate_id`, `result_called_on`, `result_checked` and `h3_dem_won`. All 147 races are called. The other data files are unchanged.
 - **v1.0.1 (2026-11-11):** documentation only: how the labeling model was chosen, and metadata for a Zenodo DOI. The data files are unchanged.
 - **v1 (2026-11-11):** first release. Messages August 1 – November 3, 2026.
