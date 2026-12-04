@@ -2,7 +2,7 @@
 
 What about 300 candidates for the U.S. House, Senate and governor said on their own campaign channels in the 2026 midterms, August 1 to Election Day (November 3, 2026), with a topic, tone and target label on every message. This is the data behind the live tracker at https://barbeau.dev/midterms-2026, built by Oliver Barbeau.
 
-DOI: [10.5281/zenodo.24150903](https://doi.org/10.5281/zenodo.24150903) (all versions). Built 2026-11-11: 48,805 messages from 298 candidates in 147 races; 48,805 of them labeled.
+DOI: [10.5281/zenodo.24150903](https://doi.org/10.5281/zenodo.24150903) (all versions). Built 2026-12-03: 48,805 messages from 298 candidates in 147 races; 48,805 of them labeled.
 
 ## Contents
 
@@ -11,7 +11,7 @@ DOI: [10.5281/zenodo.24150903](https://doi.org/10.5281/zenodo.24150903) (all ver
 | `items.csv.gz` | message | IDs, links, dates and the candidate. No text (see "Getting the text") |
 | `labels.csv.gz` | message | The labeler's topics, tone, targets and stance, blame, frames and flags |
 | `candidates.csv` | candidate | Party, race, incumbency, campaign accounts, Kalshi market and its price on Election Day morning |
-| `races.csv` | race | Office, state, district, Sabato's Crystal Ball rating on Election Day, 2024 presidential margin |
+| `races.csv` | race | Office, state, district, Sabato's Crystal Ball rating on Election Day, 2024 presidential margin, and who won |
 | `topics.csv` | topic | The 45 topic IDs, their names, the area each counts toward, what each includes and its frames |
 | `codebook/` | | The frozen codebook (v1.4), the labeler's system prompt and its output schema |
 | `validation/` | hand-labeled message | 263 hand labels beside the labeler's, a script that recomputes the published accuracy figures, and the accuracy reports |
@@ -92,17 +92,18 @@ Both tools write `text_matches` = 1 when the fetched text is exactly what was la
 
 - `candidates.csv`: `kalshi_prob_election_day` is the last daily snapshot of the candidate's Kalshi market on November 3 (UTC), as a probability (bid/ask midpoint when the spread was tight, else the last trade). `incumbent` is from Wikipedia.
 - `races.csv`: `sabato_rating` and `sabato_score_d` (positive favors the Democrat) as published in Wikipedia's tables of race ratings on Election Day, with `sabato_as_of`; `pres_2024_margin_d` is Harris's margin over Trump in points, by district on the 2026 lines (from The Downballot) or by state.
+- `races.csv`, who won (since v1.1.0): `winner_party`, `winner` and `winner_candidate_id` (joins to `candidates.csv`) come from the settlement of the race's Kalshi markets, the outcome source the tracker pre-registered, on `result_called_on`. Kalshi settled most races on November 4, after the media calls; the last, Alaska's House race, on November 19. `result_checked` is 1 when Wikipedia's national results table names the same winning party (126 races) and 0 when that table doesn't list the race (21 House seats); no race disagreed. `h3_dem_won` is the outcome the tracker's pre-registered outcome test (H3) read on November 17 (1 if the Democrat won): blank for Alaska's Senate and House races, uncalled then, and for the races without exactly one tracked Democrat and one tracked Republican.
 
 ## Terms
 
 - Labels, the codebook, the candidate and race tables and this documentation: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Please cite as below.
 - `tools/` and `validation/score.py`: MIT license.
 - **Campaign text belongs to the campaigns.** It is shared for research and reporting; it is not licensed by this project. X content is subject to X's Developer Agreement and Policy when you fetch it.
-- Race ratings: Sabato's Crystal Ball, through Wikipedia (CC BY-SA 4.0). 2024 presidential results by district: The Downballot. Market prices: Kalshi.
+- Race ratings: Sabato's Crystal Ball, through Wikipedia (CC BY-SA 4.0). 2024 presidential results by district: The Downballot. Market prices and race results: Kalshi; results checked against Wikipedia's results tables.
 
 ## Citation
 
-> Barbeau, Oliver. 2026. *Midterm Messaging 2026: corpus and labels*, version 1.0.1. Zenodo. https://doi.org/10.5281/zenodo.24150903
+> Barbeau, Oliver. 2026. *Midterm Messaging 2026: corpus and labels*, version 1.1.0. Zenodo. https://doi.org/10.5281/zenodo.24150903
 
 That DOI always resolves to the latest version; Zenodo lists each version's own DOI. The files are also at https://github.com/OliverBarbeau/midterm-messaging-2026-data.
 
@@ -110,5 +111,6 @@ The tracker built on this data is at https://barbeau.dev/midterms-2026. Correcti
 
 ## Changes
 
+- **v1.1.0 (2026-12-03):** who won each race: `races.csv` gains `winner_party`, `winner`, `winner_candidate_id`, `result_called_on`, `result_checked` and `h3_dem_won`. All 147 races are called. The other data files are unchanged.
 - **v1.0.1 (2026-11-11):** documentation only: how the labeling model was chosen, and metadata for a Zenodo DOI. The data files are unchanged.
 - **v1 (2026-11-11):** first release. Messages August 1 – November 3, 2026.
